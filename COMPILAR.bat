@@ -6,7 +6,7 @@ if not exist "%COMPILADOR%" (
   echo Compilador C# do .NET Framework nao encontrado.
   exit /b 1
 )
-"%COMPILADOR%" /nologo /codepage:65001 /target:winexe /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.ServiceProcess.dll /out:"%~dp0RecuperadorFirebird.exe" "%~dp0FirebirdRecuperador.cs" "%~dp0RelatorioLegivel.cs"
+"%COMPILADOR%" /nologo /codepage:65001 /target:winexe /win32icon:"%~dp0RecuperadorFirebird.ico" /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.ServiceProcess.dll /reference:System.IO.Compression.FileSystem.dll /out:"%~dp0RecuperadorFirebird.exe" "%~dp0FirebirdRecuperador.cs" "%~dp0RelatorioLegivel.cs" "%~dp0InterfaceFirebird.cs"
 if errorlevel 1 exit /b 1
 echo Executavel criado: "%~dp0RecuperadorFirebird.exe"
 endlocal

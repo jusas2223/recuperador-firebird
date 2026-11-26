@@ -8,5 +8,11 @@ LEIA_O_RESULTADO.txt
 
 # Cópias locais do executável e arquivos temporários.
 RecuperadorFirebird_ANTES_*.exe
+RecuperadorFirebird_ATUALIZADO.exe
 *.tmp
 *.bak
+
+RESERVA_ORIGINAL/
+VERSAO_ANTERIOR_*/
+VERSAO_ANTERIOR_*.zip
+PREVIAS/

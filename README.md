@@ -1,4 +1,4 @@
-# Recuperador Firebird
+﻿# Recuperador Firebird
 
 Programa para Windows que tenta recuperar bancos Firebird em um único arquivo `.fdb` ou `.gdb`. O banco original é copiado antes de qualquer tentativa de reparo. O programa gera um backup com o `gbak`, restaura esse backup em outro arquivo e confere o resultado com o `gfix`.
 
@@ -27,7 +27,7 @@ O relatório pode mostrar a quantidade de erros informada pelo Firebird, mas nã
 
 ## Compilar
 
-É preciso ter Windows, .NET Framework 4.x e uma instalação do Firebird com `gbak.exe` e `gfix.exe`. Para recompilar o programa, execute `COMPILAR.bat`. O código está em `FirebirdRecuperador.cs` e `RelatorioLegivel.cs`.
+É preciso ter Windows, .NET Framework 4.x e uma instalação do Firebird com `gbak.exe` e `gfix.exe`. Para recompilar o programa, execute `COMPILAR.bat`. O código está em `FirebirdRecuperador.cs`, `InterfaceFirebird.cs` e `RelatorioLegivel.cs`.
 
 Os dois arquivos `.bat` de recuperação foram mantidos porque serviram de base para o aplicativo. Para usar a interface e o relatório em português, abra o `.exe`.
 

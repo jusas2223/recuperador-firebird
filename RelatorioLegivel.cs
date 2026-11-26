@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -24,6 +24,12 @@ namespace FirebirdRecuperador
         private bool reparoAutorizado;
         private string resultado;
         private string detalhe;
+        private string versaoODS;
+        private string saudeInicial;
+        private string saudeFinal;
+        private string arquivoZip;
+        private long tamanhoOriginalZip;
+        private long tamanhoFinalZip;
 
         internal RelatorioLegivel(string pastaResultado, string bancoOrigem)
         {
@@ -45,6 +51,16 @@ namespace FirebirdRecuperador
         {
             resultado = status;
             detalhe = explicacao;
+        }
+
+        internal void RegistrarODS(string info) { versaoODS = info; }
+        internal void RegistrarSaudeInicial(string info) { saudeInicial = info; }
+        internal void RegistrarSaudeFinal(string info) { saudeFinal = info; }
+        internal void RegistrarZip(string caminho, long original, long zip)
+        {
+            arquivoZip = caminho;
+            tamanhoOriginalZip = original;
+            tamanhoFinalZip = zip;
         }
 
         private Etapa Obter(string nome)
@@ -155,8 +171,8 @@ namespace FirebirdRecuperador
             string restaurado = Path.Combine(pasta, nome + "_RECUPERADO.fdb");
             Etapa validacao = Obter("06_verificacao_final.log");
             StringBuilder s = new StringBuilder();
-            s.AppendLine("RELATÓRIO DE RECUPERAÇÃO DO BANCO FIREBIRD");
-            s.AppendLine("========================================");
+            s.AppendLine("RELATÓRIO DE RECUPERAÇÃO DO BANCO FIREBIRD - VERSÃO 2.0 ANTIGRAVITY");
+            s.AppendLine("==================================================================");
             s.AppendLine("Início: " + inicio.ToString("dd/MM/yyyy HH:mm:ss"));
             s.AppendLine("Fim: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
             string status = resultado ?? "Execução sem resultado final registrado";
@@ -164,6 +180,14 @@ namespace FirebirdRecuperador
                 status += " — validação final com alertas";
             s.AppendLine("Resultado: " + status);
             if (!String.IsNullOrWhiteSpace(detalhe)) s.AppendLine("Motivo: " + detalhe);
+            s.AppendLine();
+            s.AppendLine("INFORMAÇÕES E SAÚDE DA BASE");
+            if (!string.IsNullOrEmpty(versaoODS))
+                s.AppendLine("- Versão/ODS identificada: " + versaoODS);
+            if (!string.IsNullOrEmpty(saudeInicial))
+                s.AppendLine("- Saúde transacional inicial (gstat): " + saudeInicial);
+            if (!string.IsNullOrEmpty(saudeFinal))
+                s.AppendLine("- Saúde transacional final (gstat): " + saudeFinal);
             s.AppendLine();
             s.AppendLine("O QUE O PROGRAMA FEZ");
             s.AppendLine("- Banco de origem: " + banco);
@@ -195,6 +219,13 @@ namespace FirebirdRecuperador
                 s.AppendLine("- Banco novo para testar: " + restaurado);
             else
                 s.AppendLine("- Não há confirmação de um banco novo utilizável. Não use arquivos parciais.");
+            if (!string.IsNullOrEmpty(arquivoZip) && ArquivoCompleto(arquivoZip))
+            {
+                double mbOrig = tamanhoOriginalZip / (1024.0 * 1024.0);
+                double mbZip = tamanhoFinalZip / (1024.0 * 1024.0);
+                int pctRed = tamanhoOriginalZip > 0 ? (int)(100 - (tamanhoFinalZip * 100 / tamanhoOriginalZip)) : 0;
+                s.AppendLine("- Pacote compactado (.ZIP): " + arquivoZip + " (" + mbZip.ToString("N1") + " MB, redução de " + pctRed + "% em relação ao total de " + mbOrig.ToString("N1") + " MB)");
+            }
             s.AppendLine("- Logs técnicos completos: arquivos .log nesta mesma pasta.");
             s.AppendLine();
             s.AppendLine("ANTES DE USAR O BANCO NOVO");
